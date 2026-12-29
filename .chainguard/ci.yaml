@@ -1,0 +1,9 @@
+version: 1
+environment:
+  packages: [busybox, python-3.13]
+checks:
+  evaluation-integrity:
+    description: Detect training and evaluation overlap, changed labels and missing evaluation cohorts.
+    shell: sh
+    script: |
+      python3 .chainguard/audit.py dataset
